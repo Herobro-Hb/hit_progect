@@ -282,7 +282,8 @@
       margin-top:10px;
     }
 
-    .wall-block{
+    .wall-block,
+    .guides-block{
       margin-top:18px;
       padding:18px;
       border:1px solid var(--line);
@@ -294,7 +295,8 @@
       overflow:hidden;
     }
 
-    .wall-top{
+    .wall-top,
+    .guides-top{
       display:flex;
       gap:14px;
       align-items:center;
@@ -303,7 +305,8 @@
       z-index:1;
     }
 
-    .wall-logo{
+    .wall-logo,
+    .guides-logo{
       width:74px;
       height:74px;
       border-radius:18px;
@@ -313,7 +316,8 @@
       animation:pulse 3.8s ease-in-out infinite;
     }
 
-    .wall-titlebox{
+    .wall-titlebox,
+    .guides-titlebox{
       flex:1;
       min-height:74px;
       border-radius:18px;
@@ -327,7 +331,8 @@
       box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
     }
 
-    .wall-titlebox h2{
+    .wall-titlebox h2,
+    .guides-titlebox h2{
       margin:0;
       font-size:clamp(1.45rem, 2vw, 2rem);
       letter-spacing:3px;
@@ -335,7 +340,8 @@
       text-shadow:0 0 18px rgba(215,0,0,.18);
     }
 
-    .wall-grid{
+    .wall-grid,
+    .guides-grid{
       display:grid;
       grid-template-columns:repeat(3, 1fr);
       gap:14px;
@@ -343,7 +349,8 @@
       z-index:1;
     }
 
-    .wall-item{
+    .wall-item,
+    .guides-item{
       border:1px solid #2f2f2f;
       border-radius:18px;
       padding:14px;
@@ -353,25 +360,29 @@
       transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
 
-    .wall-item:hover{
+    .wall-item:hover,
+    .guides-item:hover{
       transform:translateY(-4px);
       border-color:#5b2020;
       box-shadow:0 16px 34px rgba(0,0,0,.24);
     }
 
-    .wall-title{
+    .wall-title,
+    .guides-title{
       margin:0 0 10px;
       font-size:1rem;
       text-transform:uppercase;
       letter-spacing:.7px;
     }
 
-    .wall-list{
+    .wall-list,
+    .guides-list{
       display:grid;
       gap:12px;
     }
 
-    .wall-card{
+    .wall-card,
+    .guides-card{
       padding:12px;
       border-radius:14px;
       background:linear-gradient(180deg, rgba(17,17,17,.97), rgba(25,25,25,.95));
@@ -382,18 +393,21 @@
       transition:transform .25s ease, border-color .25s ease, background .25s ease;
     }
 
-    .wall-card:hover{
+    .wall-card:hover,
+    .guides-card:hover{
       transform:translateY(-2px);
       border-color:#6a2a2a;
       background:linear-gradient(180deg, rgba(31,18,18,.98), rgba(25,25,25,.96));
     }
 
-    .post{
+    .post,
+    .guide{
       display:grid;
       gap:10px;
     }
 
-    .post img{
+    .post img,
+    .guide img{
       width:100%;
       border-radius:14px;
       border:1px solid #343434;
@@ -403,38 +417,44 @@
       transition:transform .25s ease, filter .25s ease, box-shadow .25s ease;
     }
 
-    .post img:hover{
+    .post img:hover,
+    .guide img:hover{
       transform:scale(1.02);
       filter:brightness(1.06);
       box-shadow:0 12px 26px rgba(0,0,0,.22);
     }
 
-    .post-title{
+    .post-title,
+    .guide-title{
       font-size:.98rem;
       font-weight:800;
       line-height:1.35;
       margin:0;
     }
 
-    .post-meta{
+    .post-meta,
+    .guide-meta{
       font-size:.78rem;
       color:#9f9f9f;
       margin:0;
     }
 
-    .post-meta a{
+    .post-meta a,
+    .guide-meta a{
       color:#ff4a4a;
       text-decoration:none;
       font-weight:700;
       transition:color .2s ease, text-shadow .2s ease;
     }
 
-    .post-meta a:hover{
+    .post-meta a:hover,
+    .guide-meta a:hover{
       color:#ff2b2b;
       text-shadow:0 0 10px rgba(255,43,43,.25);
     }
 
-    .post-note{
+    .post-note,
+    .guide-note{
       font-size:.68rem;
       color:#8f8f8f;
       margin:0;
@@ -442,7 +462,8 @@
       letter-spacing:.2px;
     }
 
-    .announce{
+    .announce,
+    .event{
       padding:12px 12px;
       border-radius:14px;
       border:1px solid #3a3a3a;
@@ -452,7 +473,19 @@
       min-height:58px;
       display:flex;
       align-items:center;
+      gap:10px;
       box-shadow:0 8px 18px rgba(0,0,0,.14);
+    }
+
+    .announce-icon,
+    .event-icon{
+      width:28px;
+      height:28px;
+      border-radius:8px;
+      border:1px solid #444;
+      object-fit:cover;
+      flex:0 0 auto;
+      box-shadow:0 4px 10px rgba(0,0,0,.28);
     }
 
     .apply-grid{
@@ -598,12 +631,12 @@
       z-index:1;
     }
 
-    /* Едва заметная тонкая красная обводка у блока заявки на игрока */
+    /* Более заметная, но всё ещё деликатная красная обводка у блока заявки на игрока */
     .apply-card.player-card{
-      border:1px solid rgba(215,0,0,.18);
+      border:1px solid rgba(215,0,0,.28);
       box-shadow:
         0 12px 28px rgba(0,0,0,.22),
-        0 0 0 1px rgba(215,0,0,.08);
+        0 0 0 1px rgba(215,0,0,.12);
     }
 
     /* Маленький красный бейдж, прикреплённый к блоку */
@@ -830,7 +863,8 @@
         border-left:none;
         border-top:1px solid var(--line);
       }
-      .wall-grid{
+      .wall-grid,
+      .guides-grid{
         grid-template-columns:1fr;
       }
       .apply-grid{
@@ -849,8 +883,10 @@
       .btn{ width:100%; }
       .grid-3{ border-radius:18px; }
       .col{ padding:14px; }
-      .wall-top{ flex-direction:column; align-items:stretch; }
-      .wall-logo{ width:100%; height:110px; }
+      .wall-top,
+      .guides-top{ flex-direction:column; align-items:stretch; }
+      .wall-logo,
+      .guides-logo{ width:100%; height:110px; }
       .discord-map-btn,
       .youtube-map-btn{
         padding:13px 16px;
@@ -889,7 +925,10 @@
         </div>
         <a class="apply-btn open-apply" href="#" data-type="yt" onclick="return false;">Подать заявку</a>
         <div class="divider"></div>
-        <p class="apply-text">Если ты снимаешь видео по Minecraft, RP-контент, обзоры или ролики по серверу. Ответ придёт тебе в личные сообщения Discord.</p>
+        <p class="apply-text">
+          Если ты снимаешь видео по Minecraft, RP-контент, обзоры или ролики по серверу. Ответ придёт тебе в личные сообщения Discord.
+          Если вы не являлись еще игроком этого проекта, укажите это в одном из пунктов.
+        </p>
       </div>
 
       <!-- 3. Твич стример -->
@@ -903,7 +942,10 @@
         </div>
         <a class="apply-btn open-apply" href="#" data-type="twitch" onclick="return false;">Подать заявку</a>
         <div class="divider"></div>
-        <p class="apply-text">Если ты ведёшь стримы, показываешь сервер в прямом эфире и делаешь контент для аудитории. Ответ придёт в личные сообщения Discord.</p>
+        <p class="apply-text">
+          Если ты ведёшь стримы, показываешь сервер в прямом эфире и делаешь контент для аудитории. Ответ придёт в личные сообщения Discord.
+          Если вы не являлись еще игроком этого проекта, укажите это в одном из пунктов.
+        </p>
       </div>
     </div>
 
@@ -995,7 +1037,7 @@
 
       <div class="wall-grid">
         <div class="wall-item">
-          <h3 class="wall-title">Новости</h3>
+          <h3 class="wall-title">Новостей пока что нема</h3>
           <div class="wall-list">
             <div class="wall-card post">
               <img src="post1.jpg" alt="Пост 1" class="post-open" data-full="post1.jpg">
@@ -1018,7 +1060,7 @@
         </div>
 
         <div class="wall-item">
-          <h3 class="wall-title">Новости</h3>
+          <h3 class="wall-title">Новостей пока что нема</h3>
           <div class="wall-list">
             <div class="wall-card post">
               <img src="post3.jpg" alt="Пост 3" class="post-open" data-full="post3.jpg">
@@ -1043,9 +1085,104 @@
         <div class="wall-item">
           <h3 class="wall-title">Анонсы</h3>
           <div class="wall-list">
-            <div class="announce">Открытие сервера 18 июля</div>
-            <div class="announce">Ивент структуриков с 18 по 25 июля</div>
-            <div class="announce">Скоро: новая фракционная линия и дополнительные задания</div>
+            <div class="announce">
+              <img class="announce-icon" src="anonces.png" alt="Анонсы">
+              <span>Открытие сервера 18 июля</span>
+            </div>
+            <div class="announce">
+              <img class="announce-icon" src="anonces.png" alt="Анонсы">
+              <span>Ивент структуриков с 18 по 25 июля</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wall-item">
+          <h3 class="wall-title">События</h3>
+          <div class="wall-list">
+            <div class="event">
+              <img class="event-icon" src="ivents.png" alt="События">
+              <span>Скоро: новая фракционная линия и дополнительные задания</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guides-block">
+      <div class="guides-top">
+        <img class="guides-logo" src="hitik.jpg" alt="Лого сервера">
+        <div class="guides-titlebox">
+          <h2>ГАЙДЫ</h2>
+        </div>
+      </div>
+
+      <div class="guides-grid">
+        <div class="guides-item">
+          <h3 class="guides-title">Как начать играть</h3>
+          <div class="guides-list">
+            <div class="guides-card guide">
+              <img src="guide1.jpg" alt="Гайд 1" class="guide-open" data-full="guide1.jpg">
+              <div>
+                <p class="guide-title">Быстрый старт для новичка: что сделать в первые 10 минут.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
+
+            <div class="guides-card guide">
+              <img src="guide2.jpg" alt="Гайд 2" class="guide-open" data-full="guide2.jpg">
+              <div>
+                <p class="guide-title">Как выбрать роль и начать развивать персонажа на сервере.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guides-item">
+          <h3 class="guides-title">Экономика и ресурсы</h3>
+          <div class="guides-list">
+            <div class="guides-card guide">
+              <img src="guide3.jpg" alt="Гайд 3" class="guide-open" data-full="guide3.jpg">
+              <div>
+                <p class="guide-title">Как быстро заработать первые ары и не потерять ресурсы.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
+
+            <div class="guides-card guide">
+              <img src="guide4.jpg" alt="Гайд 4" class="guide-open" data-full="guide4.jpg">
+              <div>
+                <p class="guide-title">Где искать редкие ресурсы и как правильно их тратить.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guides-item">
+          <h3 class="guides-title">RP и фракции</h3>
+          <div class="guides-list">
+            <div class="guides-card guide">
+              <img src="guide5.jpg" alt="Гайд 5" class="guide-open" data-full="guide5.jpg">
+              <div>
+                <p class="guide-title">Как правильно вести RP и не ломать атмосферу сервера.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
+
+            <div class="guides-card guide">
+              <img src="guide6.jpg" alt="Гайд 6" class="guide-open" data-full="guide6.jpg">
+              <div>
+                <p class="guide-title">Как вступить во фракцию и начать участвовать в жизни проекта.</p>
+                <p class="guide-meta">25 июня 2026 • <a href="https://discord.com/channels/1409317530748715161/1409324544958664704" target="_blank" rel="noopener">читать дальше</a></p>
+                <p class="guide-note">тыкай на фото, чтобы посмотреть подробнее</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1070,6 +1207,13 @@
     <div class="modal-content">
       <div class="modal-close" id="closeNewsModal">&times;</div>
       <img src="" alt="news full" id="newsModalImg">
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="guideModal">
+    <div class="modal-content">
+      <div class="modal-close" id="closeGuideModal">&times;</div>
+      <img src="" alt="guide full" id="guideModalImg">
     </div>
   </div>
 
@@ -1156,6 +1300,32 @@
       if(e.target === newsModal) closeNews();
     });
 
+    const guideModal = document.getElementById('guideModal');
+    const guideModalImg = document.getElementById('guideModalImg');
+    const closeGuideModal = document.getElementById('closeGuideModal');
+    const guideImages = document.querySelectorAll('.guide-open');
+
+    function openGuideModal(src){
+      guideModalImg.src = src;
+      guideModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGuide(){
+      guideModal.classList.remove('active');
+      guideModalImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    guideImages.forEach(img => {
+      img.addEventListener('click', () => openGuideModal(img.dataset.full));
+    });
+
+    closeGuideModal.addEventListener('click', closeGuide);
+    guideModal.addEventListener('click', (e) => {
+      if(e.target === guideModal) closeGuide();
+    });
+
     const applyModal = document.getElementById('applyModal');
     const closeApplyModal = document.getElementById('closeApplyModal');
     const openApplyButtons = document.querySelectorAll('.open-apply');
@@ -1220,6 +1390,7 @@
         if(economyModal.classList.contains('active')) closeEconomyModal();
         if(topModal.classList.contains('active')) closeTopModal();
         if(newsModal.classList.contains('active')) closeNews();
+        if(guideModal.classList.contains('active')) closeGuide();
         if(applyModal.classList.contains('active')) closeApply();
       }
     });
