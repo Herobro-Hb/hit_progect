@@ -598,6 +598,32 @@
       z-index:1;
     }
 
+    /* Едва заметная тонкая красная обводка у блока заявки на игрока */
+    .apply-card.player-card{
+      border:1px solid rgba(215,0,0,.18);
+      box-shadow:
+        0 12px 28px rgba(0,0,0,.22),
+        0 0 0 1px rgba(215,0,0,.08);
+    }
+
+    /* Маленький красный бейдж, прикреплённый к блоку */
+    .player-badge{
+      position:absolute;
+      top:10px;
+      right:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(215,0,0,.16);
+      border:1px solid rgba(215,0,0,.35);
+      color:#ff4a4a;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      box-shadow:0 0 12px rgba(215,0,0,.18);
+      z-index:2;
+    }
+
     @keyframes fadeUp{
       from{ opacity:0; transform:translateY(14px); }
       to{ opacity:1; transform:translateY(0); }
@@ -837,6 +863,22 @@
   <div class="page">
 
     <div class="apply-grid">
+      <!-- 1. Игрок -->
+      <div class="apply-card player-card">
+        <div class="player-badge">Для игры на сервере</div>
+        <div class="apply-tag">Игрок</div>
+        <div class="apply-top">
+          <img class="apply-icon" src="mc.jpg" alt="Игрок">
+          <div class="apply-titlebox">
+            <h2>ЗАЯВКА НА ИГРОКА</h2>
+          </div>
+        </div>
+        <a class="apply-btn open-apply" href="#" data-type="player" onclick="return false;">Подать заявку</a>
+        <div class="divider"></div>
+        <p class="apply-text">Для тех, кто хочет играть на сервере как активный участник и развивать своего персонажа. Ответ также придёт в личку Discord.</p>
+      </div>
+
+      <!-- 2. Ютубер -->
       <div class="apply-card">
         <div class="apply-tag">Ютубер</div>
         <div class="apply-top">
@@ -850,19 +892,7 @@
         <p class="apply-text">Если ты снимаешь видео по Minecraft, RP-контент, обзоры или ролики по серверу. Ответ придёт тебе в личные сообщения Discord.</p>
       </div>
 
-      <div class="apply-card">
-        <div class="apply-tag">Игрок</div>
-        <div class="apply-top">
-          <img class="apply-icon" src="mc.jpg" alt="Игрок">
-          <div class="apply-titlebox">
-            <h2>ЗАЯВКА НА ИГРОКА</h2>
-          </div>
-        </div>
-        <a class="apply-btn open-apply" href="#" data-type="player" onclick="return false;">Подать заявку</a>
-        <div class="divider"></div>
-        <p class="apply-text">Для тех, кто хочет играть на сервере как активный участник и развивать своего персонажа. Ответ также придёт в личку Discord.</p>
-      </div>
-
+      <!-- 3. Твич стример -->
       <div class="apply-card">
         <div class="apply-tag">Твич стример</div>
         <div class="apply-top">
