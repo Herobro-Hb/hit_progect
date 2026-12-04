@@ -462,30 +462,56 @@
       letter-spacing:.2px;
     }
 
+    /* Анонсы и события: без рамок, с заметными иконками */
     .announce,
     .event{
-      padding:12px 12px;
+      padding:12px 14px;
+      border:none;
       border-radius:14px;
-      border:1px solid #3a3a3a;
-      background:linear-gradient(135deg, rgba(215,0,0,.12), rgba(255,255,255,.03));
+      background:linear-gradient(135deg, rgba(215,0,0,.16), rgba(255,255,255,.03));
       font-weight:700;
       line-height:1.35;
-      min-height:58px;
+      min-height:68px;
       display:flex;
       align-items:center;
-      gap:10px;
+      gap:14px;
       box-shadow:0 8px 18px rgba(0,0,0,.14);
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+
+    .announce:hover,
+    .event:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(0,0,0,.28), 0 0 16px rgba(215,0,0,.12);
     }
 
     .announce-icon,
     .event-icon{
-      width:28px;
-      height:28px;
-      border-radius:8px;
-      border:1px solid #444;
-      object-fit:cover;
+      width:48px;
+      height:48px;
+      padding:6px;
+      border-radius:14px;
+      border:1px solid rgba(255,74,74,.55);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.14), transparent 55%),
+        linear-gradient(135deg, rgba(215,0,0,.45), rgba(40,10,10,.9));
+      object-fit:contain;
       flex:0 0 auto;
-      box-shadow:0 4px 10px rgba(0,0,0,.28);
+      box-shadow:
+        0 6px 14px rgba(0,0,0,.4),
+        0 0 14px rgba(215,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.12);
+      transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    .announce:hover .announce-icon,
+    .event:hover .event-icon{
+      transform:scale(1.08) rotate(-3deg);
+      filter:brightness(1.12);
+      box-shadow:
+        0 8px 18px rgba(0,0,0,.45),
+        0 0 20px rgba(255,43,43,.5),
+        inset 0 1px 0 rgba(255,255,255,.16);
     }
 
     .apply-grid{
@@ -631,7 +657,6 @@
       z-index:1;
     }
 
-    /* Более заметная, но всё ещё деликатная красная обводка у блока заявки на игрока */
     .apply-card.player-card{
       border:1px solid rgba(215,0,0,.28);
       box-shadow:
@@ -639,7 +664,6 @@
         0 0 0 1px rgba(215,0,0,.12);
     }
 
-    /* Маленький красный бейдж, прикреплённый к блоку */
     .player-badge{
       position:absolute;
       top:10px;
@@ -880,7 +904,6 @@
       .apply-icon{ width:100%; height:110px; }
       .apply-titlebox{ min-height:auto; }
       .apply-btn{ width:100%; }
-      .btn{ width:100%; }
       .grid-3{ border-radius:18px; }
       .col{ padding:14px; }
       .wall-top,
@@ -899,7 +922,6 @@
   <div class="page">
 
     <div class="apply-grid">
-      <!-- 1. Игрок -->
       <div class="apply-card player-card">
         <div class="player-badge">Для игры на сервере</div>
         <div class="apply-tag">Игрок</div>
@@ -914,7 +936,6 @@
         <p class="apply-text">Для тех, кто хочет играть на сервере как активный участник и развивать своего персонажа. Ответ также придёт в личку Discord.</p>
       </div>
 
-      <!-- 2. Ютубер -->
       <div class="apply-card">
         <div class="apply-tag">Ютубер</div>
         <div class="apply-top">
@@ -931,7 +952,6 @@
         </p>
       </div>
 
-      <!-- 3. Твич стример -->
       <div class="apply-card">
         <div class="apply-tag">Твич стример</div>
         <div class="apply-top">
@@ -1397,3 +1417,4 @@
   </script>
 </body>
 </html>
+```
