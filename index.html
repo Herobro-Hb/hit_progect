@@ -930,12 +930,7 @@
     }
 
     /* ================= PIXEL / BLOCK THEME ================= */
-    :root{
-      --n:8px;
-      --bl:rgba(255,255,255,.10);
-      --bd:rgba(0,0,0,.55);
-      --px:'Press Start 2P', Arial, sans-serif;
-    }
+    :root{ --px:'Press Start 2P', Arial, sans-serif; }
     ::selection{ background:var(--red); color:#fff; }
 
     body::before{
@@ -962,63 +957,77 @@
     }
     @keyframes blink{ 50%{ opacity:0; } }
 
-    /* Ступенчатые "пиксельные" углы */
-    .grid-3,.wall-block,.guides-block,.apply-card,.wall-item,.guides-item,
-    .wall-card,.guides-card,.name,.titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox,
-    .announce,.event,.apply-btn,.apply-send-btn,.discord-map-btn,.youtube-map-btn,
-    .apply-form input,.apply-form textarea,.modal-content,
-    .apply-tag,.player-badge,.apply-modal-badge{
-      border-radius:0;
-      clip-path:polygon(
+    /* Ступенчатые углы + сплошная красная обводка, которая идёт и по ступенькам:
+       фон элемента = цвет обводки, ::after = заливка, сдвинутая внутрь на --b */
+    .grid-3,.wall-block,.guides-block,.modal-content,
+    .apply-card,.wall-item,.guides-item,.wall-card,.guides-card,.name,
+    .titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox,.announce,.event,
+    .apply-btn,.apply-send-btn,button.apply-send-btn,.discord-map-btn,.youtube-map-btn,
+    .apply-tag,.player-badge,.apply-modal-badge,.modal-close,.apply-card.player-card{
+      --n:8px; --b:3px; --c:#a00000; --f:#161616;
+      --poly:polygon(
         0 calc(var(--n)*2), var(--n) calc(var(--n)*2), var(--n) var(--n), calc(var(--n)*2) var(--n), calc(var(--n)*2) 0,
         calc(100% - var(--n)*2) 0, calc(100% - var(--n)*2) var(--n), calc(100% - var(--n)) var(--n), calc(100% - var(--n)) calc(var(--n)*2), 100% calc(var(--n)*2),
         100% calc(100% - var(--n)*2), calc(100% - var(--n)) calc(100% - var(--n)*2), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)*2) calc(100% - var(--n)), calc(100% - var(--n)*2) 100%,
         calc(var(--n)*2) 100%, calc(var(--n)*2) calc(100% - var(--n)), var(--n) calc(100% - var(--n)), var(--n) calc(100% - var(--n)*2), 0 calc(100% - var(--n)*2)
       );
+      isolation:isolate;
+      border:0; border-radius:0; box-shadow:none;
+      background:var(--c);
+      clip-path:var(--poly);
     }
+    .grid-3::after,
+    .wall-block::after,
+    .guides-block::after,
+    .modal-content::after,
+    .apply-card::after,
+    .wall-item::after,
+    .guides-item::after,
+    .wall-card::after,
+    .guides-card::after,
+    .name::after,
+    .titlebox::after,
+    .wall-titlebox::after,
+    .guides-titlebox::after,
+    .apply-titlebox::after,
+    .announce::after,
+    .event::after,
+    .apply-btn::after,
+    .apply-send-btn::after,
+    button.apply-send-btn::after,
+    .discord-map-btn::after,
+    .youtube-map-btn::after,
+    .apply-tag::after,
+    .player-badge::after,
+    .apply-modal-badge::after,
+    .modal-close::after,
+    .apply-card.player-card::after{
+      content:""; position:absolute; inset:var(--b); z-index:-1;
+      background:var(--f); clip-path:var(--poly);
+    }
+    .grid-3,.wall-block,.guides-block,.modal-content,
+    .apply-card,.wall-item,.guides-item,.wall-card,.guides-card,.name,
+    .titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox,.announce,.event,
+    .apply-btn,.apply-send-btn,button.apply-send-btn,.discord-map-btn,.youtube-map-btn,
+    .apply-tag,.apply-modal-badge{ position:relative; }
+    .apply-card::before,.discord-map-btn::before,.youtube-map-btn::before{ display:none; }
 
     /* Большие панели */
-    .grid-3,.wall-block,.guides-block,.modal-content{
-      --n:10px;
-      border:4px solid #000;
-      background:#121212;
-      box-shadow:inset 4px 4px 0 var(--bl), inset -4px -4px 0 var(--bd);
-    }
+    .grid-3,.wall-block,.guides-block,.modal-content{ --n:10px; --b:4px; --c:#b30000; --f:#121212; }
     .grid-3{ overflow:hidden; }
 
     /* Средние блоки */
-    .apply-card,.wall-item,.guides-item{
-      --n:7px;
-      border:3px solid #000;
-      background:#171717;
-      box-shadow:inset 3px 3px 0 var(--bl), inset -3px -3px 0 var(--bd);
-    }
-    .apply-card:hover,.wall-item:hover,.guides-item:hover{
-      border-color:var(--red);
-      box-shadow:inset 3px 3px 0 var(--bl), inset -3px -3px 0 var(--bd);
-    }
-    .apply-card.player-card{ border-color:#7a0000; box-shadow:inset 3px 3px 0 var(--bl), inset -3px -3px 0 var(--bd); }
+    .apply-card,.wall-item,.guides-item{ --n:7px; --b:3px; --c:#a00000; --f:#161616; }
+    .apply-card.player-card{ --c:var(--red); }
+    .apply-card:hover,.wall-item:hover,.guides-item:hover{ --c:var(--red2); background:var(--c); box-shadow:none; }
 
-    /* Карточки внутри */
-    .wall-card,.guides-card,.name{
-      --n:4px;
-      border:3px solid #000;
-      background:#1e1e1e;
-      box-shadow:inset 2px 2px 0 var(--bl), inset -2px -2px 0 var(--bd);
-    }
-    .wall-card:hover,.guides-card:hover,.name:hover{
-      border-color:var(--red);
-      background:#261414;
-      box-shadow:inset 2px 2px 0 var(--bl), inset -2px -2px 0 var(--bd);
-    }
+    /* Мелкие карточки */
+    .wall-card,.guides-card,.name{ --n:4px; --b:2px; --c:#5a1212; --f:#1c1c1c; }
+    .wall-card:hover,.guides-card:hover,.name:hover{ --c:var(--red); --f:#241414; background:var(--c); box-shadow:none; }
+    .name:hover .avatar{ box-shadow:none; filter:none; }
 
     /* Заголовочные плашки */
-    .titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox{
-      --n:5px;
-      border:3px solid #000;
-      background:#2a0808;
-      box-shadow:inset 3px 3px 0 rgba(255,80,80,.28), inset -3px -3px 0 rgba(0,0,0,.55);
-    }
+    .titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox{ --n:5px; --b:3px; --c:var(--red); --f:#2a0808; }
     .titlebox h1,.wall-titlebox h2,.guides-titlebox h2,.apply-titlebox h2,.apply-modal h2{
       font-family:var(--px); letter-spacing:0; line-height:1.5; text-shadow:3px 3px 0 #000;
     }
@@ -1031,67 +1040,61 @@
       font-family:var(--px); font-size:.68rem; line-height:1.8; letter-spacing:0;
     }
 
-    /* Объект-иконки и картинки: квадратные */
+    /* Анонсы и события */
+    .announce,.event{ --n:5px; --b:3px; --c:#a00000; --f:#2a0b0b; }
+    .announce:hover,.event:hover{ --c:var(--red2); background:var(--c); box-shadow:none; }
+    .announce-icon,.event-icon,
+    .announce:hover .announce-icon,.event:hover .event-icon{
+      box-shadow:none; background:#3a0c0c; border-radius:0;
+    }
+
+    /* Картинки и иконки */
     .icon,.apply-icon,.wall-logo,.guides-logo{
-      border-radius:0; border:3px solid #000;
+      border-radius:0; border:3px solid #a00000; box-shadow:none;
       animation:pulse 2.4s steps(2,end) infinite;
     }
-    .image,.post img,.guide img,.modal-content img{ border-radius:0; border:3px solid #000; }
-    .modal-content img{ border:none; }
-    .avatar{ border-radius:0; border:2px solid #000; }
-    .discord-map-btn__dot,.youtube-map-btn__dot,.apply-tag::before{ border-radius:0; }
-    .announce,.event{
-      --n:5px; border:3px solid #000; background:#2a0b0b;
-      box-shadow:inset 3px 3px 0 rgba(255,80,80,.2), inset -3px -3px 0 var(--bd);
-    }
-    .announce:hover,.event:hover{
-      border-color:var(--red);
-      box-shadow:inset 3px 3px 0 rgba(255,80,80,.2), inset -3px -3px 0 var(--bd);
-    }
+    .image,.post img,.guide img{ border-radius:0; border:3px solid #a00000; box-shadow:none; }
+    .lift:hover,.post img:hover,.guide img:hover{ box-shadow:none; }
+    .modal-content img{ border-radius:0; border:none; }
+    .avatar{ border-radius:0; border:2px solid #5a1212; box-shadow:none; }
+    .discord-map-btn__dot,.youtube-map-btn__dot,.apply-tag::before{ border-radius:0; box-shadow:none; }
 
     /* Кнопки-блоки */
     .apply-btn,.apply-send-btn,button.apply-send-btn,.discord-map-btn,.youtube-map-btn{
-      --n:5px;
-      border:3px solid #000;
-      background:var(--red);
+      --n:5px; --b:3px; --c:#7a0000; --f:var(--red);
       font-family:var(--px); font-size:.66rem; line-height:1.6; letter-spacing:0; text-transform:uppercase;
-      box-shadow:inset 0 4px 0 rgba(255,255,255,.28), inset 0 -6px 0 rgba(0,0,0,.35);
       transition:transform .08s steps(2), filter .08s steps(2);
     }
-    .youtube-map-btn{ background:#9d0000; }
+    .youtube-map-btn{ --f:#9d0000; }
+    .apply-btn::after,.apply-send-btn::after,button.apply-send-btn::after,
+    .discord-map-btn::after,.youtube-map-btn::after{ box-shadow:inset 0 -5px 0 rgba(0,0,0,.3); }
     .apply-btn:hover,.apply-send-btn:hover,.discord-map-btn:hover,.youtube-map-btn:hover{
-      transform:translateY(2px); filter:brightness(1.12);
-      box-shadow:inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.35);
+      transform:translateY(2px); filter:brightness(1.12); box-shadow:none;
     }
     .apply-btn:active,.apply-send-btn:active,.discord-map-btn:active,.youtube-map-btn:active{
       transform:translateY(4px);
-      box-shadow:inset 0 0 0 rgba(0,0,0,0), inset 0 -1px 0 rgba(0,0,0,.35);
     }
 
     /* Метки */
     .apply-tag,.player-badge,.apply-modal-badge{
-      --n:3px; border:2px solid #000; background:#2a0808;
+      --n:3px; --b:2px; --c:#7a0000; --f:#2a0808;
       font-family:var(--px); font-size:.55rem; line-height:1.6; letter-spacing:0;
     }
-    .player-badge{ color:#ff6a6a; box-shadow:none; }
+    .player-badge{ color:#ff6a6a; }
 
-    /* Поля формы: "вдавленные" */
+    /* Поля формы (у input нет ::after, поэтому обычная квадратная рамка) */
     .apply-form input,.apply-form textarea{
-      --n:4px; border:3px solid #000; background:#0b0b0b;
-      box-shadow:inset 3px 3px 0 rgba(0,0,0,.8), inset -3px -3px 0 rgba(255,255,255,.07);
+      border-radius:0; border:3px solid #7a0000; background:#0b0b0b;
+      box-shadow:inset 3px 3px 0 rgba(0,0,0,.8);
     }
     .apply-form input:focus,.apply-form textarea:focus{
-      border-color:var(--red);
-      box-shadow:inset 3px 3px 0 rgba(0,0,0,.8), inset -3px -3px 0 rgba(255,255,255,.07);
+      border-color:var(--red2); box-shadow:inset 3px 3px 0 rgba(0,0,0,.8);
     }
     .apply-form label{ font-size:.85rem; }
 
-    /* Окно: крестик */
-    .modal-close{
-      border-radius:0; border:3px solid #000; background:var(--red);
-      width:34px; height:34px; line-height:26px; z-index:3;
-    }
-    .modal-close:hover{ background:var(--red2); }
+    /* Крестик в окнах */
+    .modal-close{ --n:3px; --b:2px; --c:#7a0000; --f:var(--red); z-index:3; line-height:34px; }
+    .modal-close:hover{ --f:var(--red2); background:var(--c); transform:none; }
 
     /* Разделитель из кубиков */
     .divider{
@@ -1113,7 +1116,6 @@
     .pixel-footer b{ color:var(--red2); }
 
     @media (max-width:720px){
-      :root{ --n:6px; }
       .grid-3,.wall-block,.guides-block,.modal-content{ --n:8px; }
       .titlebox h1{ font-size:1rem; }
       .apply-titlebox h2{ font-size:.75rem; }
@@ -1123,6 +1125,81 @@
       #fx{ display:none; }
       *{ animation:none !important; }
     }
+
+    /* ===== Приглушённая палитра + кнопки в стиле Minecraft Dungeons ===== */
+    html,body{
+      background:
+        radial-gradient(circle at 50% 50%, rgba(215,0,0,.06), transparent 30%),
+        linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.9) 100%),
+        url('fonchik.jpg') center/cover fixed;
+    }
+    .ember{ background:#8a3030; box-shadow:none; }
+    .ember.gray{ background:#666; }
+    @keyframes rise{
+      0%{ opacity:0; transform:translate(0,0); }
+      10%{ opacity:.5; }
+      100%{ opacity:0; transform:translate(var(--dx,0), -105vh); }
+    }
+
+    .grid-3,.wall-block,.guides-block,.modal-content{ --c:#3a2b2b; --f:#121212; }
+    .apply-card,.wall-item,.guides-item{ --c:#333; --f:#161616; }
+    .apply-card.player-card{ --c:#6e2323; }
+    .apply-card:hover,.wall-item:hover,.guides-item:hover{ --c:#8f2a2a; }
+    .wall-card,.guides-card,.name{ --c:#2c2c2c; --f:#1b1b1b; }
+    .wall-card:hover,.guides-card:hover,.name:hover{ --c:#6e2323; --f:#211616; }
+    .titlebox,.wall-titlebox,.guides-titlebox,.apply-titlebox{ --c:#7a2323; --f:#231010; }
+    .announce,.event{ --c:#4a2222; --f:#201212; }
+    .announce:hover,.event:hover{ --c:#8f2a2a; }
+    .apply-tag,.player-badge,.apply-modal-badge{ --c:#4a2222; --f:#1f1212; }
+    .player-badge{ color:#d08080; }
+    .apply-tag::before,.discord-map-btn__dot,.youtube-map-btn__dot{ background:#b04040; }
+    .titlebox h1::after{ color:#c06060; }
+
+    .announce-icon,.event-icon,
+    .announce:hover .announce-icon,.event:hover .event-icon{
+      border:1px solid #5a2a2a; background:#2a1616;
+    }
+    .icon,.apply-icon,.wall-logo,.guides-logo{ border-color:#4a2a2a; }
+    .image,.post img,.guide img{ border-color:#3a3a3a; }
+    .avatar{ border-color:#333; }
+    .section-title a,.post-meta a,.guide-meta a{ color:#c75a5a; }
+    .section-title a:hover,.post-meta a:hover,.guide-meta a:hover{ color:#e07878; text-shadow:none; }
+    .apply-form input,.apply-form textarea{ border-color:#3a3a3a; }
+    .apply-form input:focus,.apply-form textarea:focus{ border-color:#8f2a2a; }
+    .modal-close{ --c:#1a1a1a; --f:#6e2323; }
+    .modal-close:hover{ --f:#8f2a2a; }
+    .scroll-y{ scrollbar-color:#6e2323 #1a1a1a; }
+    .scroll-y::-webkit-scrollbar-thumb{ background:#6e2323; }
+    .pixel-footer b{ color:#8f2a2a; }
+
+    /* Кнопки: плоская заливка, светлая полоска сверху, тёмная снизу, тёмный контур */
+    .apply-btn,.apply-send-btn,button.apply-send-btn,.discord-map-btn,.youtube-map-btn{
+      --n:3px; --b:3px; --c:#0a0a0a; --f:#a82626; --hi:#c94a4a; --lo:#6a1414;
+      padding:15px 18px; color:#fff;
+      font-family:Arial, Helvetica, sans-serif; font-weight:800; font-size:.95rem;
+      letter-spacing:.5px; line-height:1.3; text-transform:uppercase;
+      text-shadow:0 2px 0 rgba(0,0,0,.45);
+    }
+    .discord-map-btn,.youtube-map-btn{ --f:#4a4a4a; --hi:#686868; --lo:#2b2b2b; }
+    .apply-btn::after,.apply-send-btn::after,button.apply-send-btn::after,
+    .discord-map-btn::after,.youtube-map-btn::after{
+      box-shadow:inset 0 4px 0 var(--hi), inset 0 -6px 0 var(--lo);
+    }
+    .apply-btn:hover,.apply-send-btn:hover,.discord-map-btn:hover,.youtube-map-btn:hover{
+      transform:translateY(1px); filter:brightness(1.12);
+    }
+    .apply-btn:hover::after,.apply-send-btn:hover::after,
+    .discord-map-btn:hover::after,.youtube-map-btn:hover::after{
+      box-shadow:inset 0 4px 0 var(--hi), inset 0 -5px 0 var(--lo);
+    }
+    .apply-btn:active,.apply-send-btn:active,.discord-map-btn:active,.youtube-map-btn:active{
+      transform:translateY(3px);
+    }
+    .apply-btn:active::after,.apply-send-btn:active::after,
+    .discord-map-btn:active::after,.youtube-map-btn:active::after{
+      box-shadow:inset 0 3px 0 var(--hi), inset 0 -2px 0 var(--lo);
+    }
+    .chev{ margin-left:12px; font-weight:400; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1142,7 +1219,7 @@
             <h2>ЗАЯВКА НА ИГРОКА</h2>
           </div>
         </div>
-        <a class="apply-btn open-apply" href="#" data-type="player" onclick="return false;">Подать заявку</a>
+        <a class="apply-btn open-apply" href="#" data-type="player" onclick="return false;">Подать заявку <span class="chev">›</span></a>
         <div class="divider"></div>
         <p class="apply-text">Для тех, кто хочет играть на сервере как активный участник и развивать своего персонажа. Ответ также придёт в личку Discord.</p>
       </div>
@@ -1155,7 +1232,7 @@
             <h2>ЗАЯВКА НА ЮТУБЕРА</h2>
           </div>
         </div>
-        <a class="apply-btn open-apply" href="#" data-type="yt" onclick="return false;">Подать заявку</a>
+        <a class="apply-btn open-apply" href="#" data-type="yt" onclick="return false;">Подать заявку <span class="chev">›</span></a>
         <div class="divider"></div>
         <p class="apply-text">
           Если ты снимаешь видео по Minecraft, RP-контент, обзоры или ролики по серверу. Ответ придёт тебе в личные сообщения Discord.
@@ -1171,7 +1248,7 @@
             <h2>ЗАЯВКА НА ТВИЧ СТРИМЕРА</h2>
           </div>
         </div>
-        <a class="apply-btn open-apply" href="#" data-type="twitch" onclick="return false;">Подать заявку</a>
+        <a class="apply-btn open-apply" href="#" data-type="twitch" onclick="return false;">Подать заявку <span class="chev">›</span></a>
         <div class="divider"></div>
         <p class="apply-text">
           Если ты ведёшь стримы, показываешь сервер в прямом эфире и делаешь контент для аудитории. Ответ придёт в личные сообщения Discord.
@@ -1479,7 +1556,7 @@
           <textarea id="applyWhy" placeholder="Например: хочу помогать проекту, делать контент и быть активным участником"></textarea>
         </label>
 
-        <button type="submit" class="apply-send-btn" id="applySendBtn">Отправить заявку</button>
+        <button type="submit" class="apply-send-btn" id="applySendBtn">Отправить заявку <span class="chev">›</span></button>
       </form>
     </div>
   </div>
