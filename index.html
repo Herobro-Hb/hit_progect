@@ -943,19 +943,6 @@
     }
     .page{ position:relative; z-index:1; }
 
-    #fx{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-    .ember{
-      position:absolute; bottom:-12px; opacity:0;
-      background:var(--red2); box-shadow:0 0 8px var(--red);
-      animation:rise linear infinite;
-    }
-    .ember.gray{ background:#777; box-shadow:none; }
-    @keyframes rise{
-      0%{ opacity:0; transform:translate(0,0); }
-      10%{ opacity:.85; }
-      100%{ opacity:0; transform:translate(var(--dx,0), -105vh); }
-    }
-    @keyframes blink{ 50%{ opacity:0; } }
 
     /* Ступенчатые углы + сплошная красная обводка, которая идёт и по ступенькам:
        фон элемента = цвет обводки, ::after = заливка, сдвинутая внутрь на --b */
@@ -1032,7 +1019,6 @@
       font-family:var(--px); letter-spacing:0; line-height:1.5; text-shadow:3px 3px 0 #000;
     }
     .titlebox h1{ font-size:clamp(.95rem,1.5vw,1.3rem); }
-    .titlebox h1::after{ content:"_"; color:var(--red2); animation:blink 1s steps(1) infinite; }
     .wall-titlebox h2,.guides-titlebox h2{ font-size:clamp(.9rem,1.4vw,1.2rem); }
     .apply-titlebox h2{ font-size:clamp(.65rem,.95vw,.85rem); text-shadow:2px 2px 0 #000; }
     .apply-modal h2{ font-size:clamp(.8rem,1.4vw,1.1rem); }
@@ -1051,7 +1037,6 @@
     /* Картинки и иконки */
     .icon,.apply-icon,.wall-logo,.guides-logo{
       border-radius:0; border:3px solid #a00000; box-shadow:none;
-      animation:pulse 2.4s steps(2,end) infinite;
     }
     .image,.post img,.guide img{ border-radius:0; border:3px solid #a00000; box-shadow:none; }
     .lift:hover,.post img:hover,.guide img:hover{ box-shadow:none; }
@@ -1122,7 +1107,6 @@
       .pixel-footer{ font-size:.5rem; }
     }
     @media (prefers-reduced-motion:reduce){
-      #fx{ display:none; }
       *{ animation:none !important; }
     }
 
@@ -1132,13 +1116,6 @@
         radial-gradient(circle at 50% 50%, rgba(215,0,0,.06), transparent 30%),
         linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.9) 100%),
         url('fonchik.jpg') center/cover fixed;
-    }
-    .ember{ background:#8a3030; box-shadow:none; }
-    .ember.gray{ background:#666; }
-    @keyframes rise{
-      0%{ opacity:0; transform:translate(0,0); }
-      10%{ opacity:.5; }
-      100%{ opacity:0; transform:translate(var(--dx,0), -105vh); }
     }
 
     .grid-3,.wall-block,.guides-block,.modal-content{ --c:#3a2b2b; --f:#121212; }
@@ -1153,7 +1130,6 @@
     .apply-tag,.player-badge,.apply-modal-badge{ --c:#4a2222; --f:#1f1212; }
     .player-badge{ color:#d08080; }
     .apply-tag::before,.discord-map-btn__dot,.youtube-map-btn__dot{ background:#b04040; }
-    .titlebox h1::after{ color:#c06060; }
 
     .announce-icon,.event-icon,
     .announce:hover .announce-icon,.event:hover .event-icon{
@@ -1200,13 +1176,33 @@
       box-shadow:inset 0 3px 0 var(--hi), inset 0 -2px 0 var(--lo);
     }
     .chev{ margin-left:12px; font-weight:400; }
+
+    /* Телефон: игрок сверху на всю ширину, ютубер и твич рядом, иконки квадратные */
+    @media (max-width:720px){
+      .apply-grid{ grid-template-columns:1fr 1fr; gap:12px; }
+      .apply-card{ padding:14px; }
+      .apply-card.player-card{ grid-column:1 / -1; }
+
+      .apply-card.player-card .apply-top{ flex-direction:row; align-items:center; }
+      .apply-card.player-card .apply-icon{ width:84px; height:84px; }
+      .apply-card.player-card .apply-titlebox{ min-height:84px; }
+
+      .apply-card:not(.player-card) .apply-top{ flex-direction:column; align-items:center; gap:10px; }
+      .apply-card:not(.player-card) .apply-icon{ width:84px; height:84px; }
+      .apply-card:not(.player-card) .apply-titlebox{
+        width:100%; min-height:auto; padding:10px 6px; justify-content:center; text-align:center;
+      }
+      .apply-card:not(.player-card) .apply-titlebox h2{ font-size:.55rem; }
+      .apply-card:not(.player-card) .apply-btn{ font-size:.72rem; padding:12px 6px; }
+      .apply-card:not(.player-card) .chev{ margin-left:6px; }
+      .apply-card:not(.player-card) .apply-text{ font-size:.78rem; line-height:1.5; }
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div id="fx" aria-hidden="true"></div>
   <div class="page">
 
     <div class="apply-grid">
@@ -1750,22 +1746,6 @@
       }
     });
 
-    /* Искры на фоне */
-    (function(){
-      const fx = document.getElementById('fx');
-      if(!fx) return;
-      for(let i = 0; i < 24; i++){
-        const e = document.createElement('i');
-        const size = 3 + Math.floor(Math.random() * 3) * 2;
-        e.className = 'ember' + (Math.random() < .3 ? ' gray' : '');
-        e.style.width = e.style.height = size + 'px';
-        e.style.left = (Math.random() * 100) + '%';
-        e.style.animationDuration = (8 + Math.random() * 10) + 's';
-        e.style.animationDelay = (-Math.random() * 14) + 's';
-        e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
-        fx.appendChild(e);
-      }
-    })();
   </script>
 </body>
 </html>
