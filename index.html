@@ -1737,10 +1737,10 @@
         
         applyForm.reset();
         closeApply();
-        alert('Заявка отправлена! Проверь почту.');
+        alert('Заявка успешно улетела администрации). Жди ответа в лс дискорда!');
       } catch (error) {
         console.error(error);
-        alert('Не получилось отправить. Попробуй позже.');
+        alert('Не получилось отправить ;(. Попробуйте ещё раз.');
       } finally {
         applySendBtn.disabled = false;
         applySendBtn.textContent = 'Отправить заявку';
