@@ -1197,6 +1197,19 @@
       .apply-card:not(.player-card) .chev{ margin-left:6px; }
       .apply-card:not(.player-card) .apply-text{ font-size:.78rem; line-height:1.5; }
     }
+
+    /* Прокрутка окна заявки */
+    .apply-modal .modal-scroll{
+      max-height:calc(90vh - 48px);
+      max-height:calc(90dvh - 48px);
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      padding-right:6px;
+    }
+    .apply-modal .modal-scroll::-webkit-scrollbar{ width:8px; }
+    .apply-modal .modal-scroll::-webkit-scrollbar-track{ background:#0b0b0b; }
+    .apply-modal .modal-scroll::-webkit-scrollbar-thumb{ background:#6e2323; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1405,7 +1418,7 @@
           <div class="wall-list">
             <div class="event">
               <img class="event-icon" src="ivents.png" alt="События">
-              <span>Скоро событие Посиделок, где каждый сможет найти друга)</span></span>
+              <span>Скоро событие Посиделок, где каждый сможет найти друга)</span>
             </div>
           </div>
         </div>
@@ -1526,6 +1539,7 @@
   <div class="modal-overlay" id="applyModal">
     <div class="modal-content apply-modal">
       <div class="modal-close" id="closeApplyModal">&times;</div>
+      <div class="modal-scroll">
       <div class="apply-modal-head">
         <div class="apply-modal-badge" id="applyModalBadge">Заявка</div>
         <h2 id="applyModalTitle">ЗАЯВКА</h2>
@@ -1554,6 +1568,7 @@
 
         <button type="submit" class="apply-send-btn" id="applySendBtn">Отправить заявку <span class="chev">›</span></button>
       </form>
+      </div>
     </div>
   </div>
 
@@ -1702,10 +1717,10 @@
 
     applyForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const nick = document.getElementById('applyName').value.trim();
       const discord = document.getElementById('applyDiscord').value.trim();
-      
+
       if(!nick || !discord){
         alert('Заполни ник и Discord');
         return;
@@ -1731,10 +1746,10 @@
             [applyExtraLabel.textContent]: applyWhy.value.trim()
           })
         });
-        
+
         const result = await response.json();
         if(!result.success) throw new Error(result.message || 'Ошибка отправки');
-        
+
         applyForm.reset();
         closeApply();
         alert('Заявка успешно улетела администрации). Жди ответа в лс дискорда!');
@@ -1743,7 +1758,7 @@
         alert('Не получилось отправить ;(. Попробуйте ещё раз.');
       } finally {
         applySendBtn.disabled = false;
-        applySendBtn.textContent = 'Отправить заявку';
+        applySendBtn.innerHTML = 'Отправить заявку <span class="chev">›</span>';
       }
     });
 
